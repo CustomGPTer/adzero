@@ -12,6 +12,18 @@
 
 AdZero blocks adverts, trackers and harmful sites across your whole phone by filtering DNS on the phone itself, with encrypted DNS, blocklists you choose, live activity and statistics. No account and no cloud.
 
+### Protection
+
+- **Every app:** Works in apps and browsers alike, on Wi-Fi and mobile data.
+- **Encrypted DNS:** Allowed lookups go to the encrypted resolver you choose.
+- **Blocklists:** Well-known community lists, updated in the background.
+
+### Control
+
+- **Live activity:** See blocked and allowed requests as they happen.
+- **Statistics:** Blocked by category and over time.
+- **Allow lists:** Let a trusted site or app through in a tap.
+
 ## Download the AdZero APK
 
 - **Official download:** [torusapps.com/adzero](https://torusapps.com/adzero/), with the app's screens, release notes and privacy X-ray.
