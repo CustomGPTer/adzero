@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AdZero</string><string name="widget_off">Protection off</string><string name="widget_start">Start</string><string name="widget_today">Today</string><string name="widget_week">Last 7 days</string><string name="widget_rule_status">Local filtering status</string>
+    <string name="external_auth_message">Confirm your identity to change AdZero protection</string>
+</resources>

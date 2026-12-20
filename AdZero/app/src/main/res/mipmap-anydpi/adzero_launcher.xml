@@ -1,0 +1,1 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" xmlns:ns0="http://schemas.android.com/tools" ns0:ignore="MonochromeLauncherIcon"><background android:drawable="@drawable/premium_launcher_adaptive" /><foreground android:drawable="@android:color/transparent" /></adaptive-icon>
