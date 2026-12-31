@@ -12,7 +12,7 @@ android {
     namespace = "uk.jj.adzero"
     compileSdk = 35
     buildToolsVersion = "37.0.0"
-    defaultConfig { applicationId = "uk.jj.adzero"; minSdk = 29; targetSdk = 35; versionCode = 8; versionName = "1.0.7"; testInstrumentationRunner = "uk.jj.adzero.AdZeroDeviceTests" }
+    defaultConfig { applicationId = "uk.jj.adzero"; minSdk = 29; targetSdk = 35; versionCode = 9; versionName = "1.0.8"; testInstrumentationRunner = "uk.jj.adzero.AdZeroDeviceTests" }
     buildFeatures { compose = true }
     // The release key is kept privately in keys/ and is never published.
     // keys/signing.properties names the .jks file and its passwords.

@@ -12,7 +12,6 @@ import org.json.JSONArray
 import java.io.File
 import java.io.InputStream
 import java.net.URL
-import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 import androidx.core.content.edit
@@ -89,7 +88,7 @@ object Rules {
     fun health(c:Context):String=runCatching{if(loadError.isNotBlank())return@runCatching "$loadError · previous rules retained";if(!activeMatches(c))return@runCatching "Selected profile waiting to load";val missing=missing(c);val custom=CustomLists.entries(c).count{it.enabled&&!CustomLists.data(c,it.id).isFile};when{"threat" in missing->"Incomplete protection · threat list pending";missing.isEmpty()&&custom==0->"All selected lists available"+outdatedNotice(c);else->"Incomplete coverage · ${missing.size+custom} lists pending"}}.getOrDefault("List inventory unavailable · review filters")
     private fun outdatedNotice(c:Context):String{val p=Prefs.of(c);val cutoff=System.currentTimeMillis()-p.getInt("update_hours",24)*7200000L;val count=ids(c).count{last(p,it) in 1 until cutoff}+CustomLists.entries(c).count{it.enabled&&it.url!=null&&it.updated in 1 until cutoff};return if(count>0)" · $count outdated"else""}
     fun listStatus(c:Context,id:String):String=if(file(c,id).isFile)"Downloaded" else "Not downloaded"
-    fun listDetails(c:Context,id:String):String{val p=Prefs.of(c);val time=last(p,id);val error=p.getString("last_error_$id","").orEmpty();return listStatus(c,id)+(if(time>0)" · ${java.text.SimpleDateFormat("dd MMM yyyy, HH:mm",Locale.UK).format(java.util.Date(time))}"else"")+(if(time>0&&System.currentTimeMillis()-time>p.getInt("update_hours",24)*7200000L)" · Outdated"else"")+(if(error.isNotBlank())" · $error"else"")}
+    fun listDetails(c:Context,id:String):String{val p=Prefs.of(c);val time=last(p,id);val error=p.getString("last_error_$id","").orEmpty();return Words.show(listStatus(c,id))+(if(time>0)" · ${Words.date(time)}"else"")+(if(time>0&&System.currentTimeMillis()-time>p.getInt("update_hours",24)*7200000L)Str.t(R.string.outdated)else"")+(if(error.isNotBlank())" · ${Words.show(error)}"else"")}
     private fun category(id:String)=when(id){"threat"->categories[2];"adult"->categories[3];"gambling","social"->categories[4];else->categories[6]}
     @Synchronized fun reload(c:Context,network:Network?=Prefs.network(c)) {try{val p=Prefs.of(c);val key=Prefs.profileKey(c,network);val profile=p.getString(key,"Balanced")!!;val selected=idsFor(c,profile,key);val cap=maxActiveDomains();val map=HashMap<String,Match>();val sources=linkedSetOf<String>();fun add(domain:String,match:Match,override:Boolean=false){if(override)map[domain]=match else map.putIfAbsent(domain,match);require(map.size<=cap){"Active rule memory limit reached ($cap); disable some lists"}};if(profile!="Custom"){sources.add("Built-in advertising rules");val ads=Match("Built-in advertising list",categories[0]);val tracks=Match("Built-in tracker list",categories[1]);starterAds.forEach{add(it,ads)};if(profile!="Basic")starterTrack.forEach{add(it,tracks)}}
         for(id in selected.sortedBy{if(it=="threat")1 else 0}){val f=file(c,id);if(f.isFile){val match=Match(catalogue.firstOrNull{l->l.id==id}?.title?:id,category(id));sources.add(match.source);f.useLines{seq->seq.forEach{add(it,match,id=="threat")}}}}

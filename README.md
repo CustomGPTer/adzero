@@ -46,6 +46,7 @@ AdZero blocks adverts, trackers and harmful sites across your whole phone by fil
 - **Live activity:** See blocked and allowed requests as they happen.
 - **Statistics:** Blocked by category and over time.
 - **Allow lists:** Let a trusted site or app through in a tap.
+- **Eleven languages:** English, French, Spanish, German, Italian, Portuguese (Brazil), Russian, Turkish, Hindi, Indonesian and Simplified Chinese. It follows your phone, or pick one in Settings, under Appearance.
 
 ## Download the AdZero APK
 

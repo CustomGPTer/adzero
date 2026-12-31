@@ -55,7 +55,7 @@ object TorusKit {
 
     /** Reads the signed catalogue on TorusApps.com (only when the person taps Check for updates). Nothing else is downloaded. */
     fun checkForUpdate(a: Activity) {
-        Toast.makeText(a, "Checking TorusApps.com…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(a, Str.t(R.string.checking_torusapps_com), Toast.LENGTH_SHORT).show()
         Thread({
             var latest: String? = null; var code = 0L; var ok = false
             try {
@@ -75,11 +75,11 @@ object TorusKit {
                 if (a.isFinishing) return@post
                 val b = AlertDialog.Builder(a)
                 when {
-                    !ok -> b.setTitle("Couldn't check").setMessage("TorusApps.com couldn't be reached. You can check the app's page instead.")
-                        .setPositiveButton("Open page") { _, _ -> open(a, PAGE) }.setNegativeButton("Close", null)
-                    code > versionCode(a) -> b.setTitle("Update available").setMessage("Version $latest is available. You have ${versionName(a)}.")
-                        .setPositiveButton("Get update") { _, _ -> open(a, PAGE) }.setNegativeButton("Later", null)
-                    else -> b.setTitle("You're up to date").setMessage("You have the latest version (${versionName(a)}).").setPositiveButton("OK", null)
+                    !ok -> b.setTitle(Str.t(R.string.couldnt_check)).setMessage(Str.t(R.string.torusapps_com_couldnt_be_reached_you))
+                        .setPositiveButton(Str.t(R.string.open_page)) { _, _ -> open(a, PAGE) }.setNegativeButton(Str.t(R.string.close), null)
+                    code > versionCode(a) -> b.setTitle(Str.t(R.string.update_available)).setMessage(Str.f(R.string.version_is_available_you_have, latest, versionName(a)))
+                        .setPositiveButton(Str.t(R.string.get_update)) { _, _ -> open(a, PAGE) }.setNegativeButton(Str.t(R.string.later), null)
+                    else -> b.setTitle(Str.t(R.string.youre_up_to_date)).setMessage(Str.f(R.string.you_have_the_latest_version, versionName(a))).setPositiveButton(Str.t(R.string.ok), null)
                 }
                 try { b.show() } catch (_: Exception) { }
             }
